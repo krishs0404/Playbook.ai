@@ -1,0 +1,27 @@
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+
+[[deploy.environmentVariables]]
+name = "PORT"
+value = "8000"
+
+[[deploy.environmentVariables]]
+name = "SLEEPER_USERNAME"
+value = "${{SLEEPER_USERNAME}}"
+
+[[deploy.environmentVariables]]
+name = "SEASON"
+value = "2025"
+
+[[deploy.environmentVariables]]
+name = "LOG_LEVEL"
+value = "INFO"
+
+[[deploy.environmentVariables]]
+name = "DB_URL"
+value = "sqlite:///./data/fantasybot.db"

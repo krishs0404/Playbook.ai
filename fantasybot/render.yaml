@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: fantasy-football-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: SLEEPER_USERNAME
+        sync: false
+      - key: SEASON
+        value: "2025"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DB_URL
+        value: sqlite:///./data/fantasybot.db
+    disk:
+      name: fantasy-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
